@@ -9,8 +9,6 @@ import { Button, EASE_OUT, SplitHeading } from "@/components/ui";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
 import { track } from "@vercel/analytics";
 
-import { buildWhatsAppUrl } from "./ContactSection";
-
 const CTA_IMAGES = [
   { src: "/imagesCTA/Caribe.webp", label: "Playa caribeña" },
   { src: "/imagesCTA/MachuPichu.webp", label: "Machu Picchu - Peru" },
@@ -111,9 +109,9 @@ export function CtaVideosSection() {
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.6, ease: EASE_OUT, delay: 0.35 }}
         >
-          <Link href={buildWhatsAppUrl()} target="_blank" onClick={() => track("whatsapp_click", { source: "cta_section" })}>
+          <Link href="/cotizar" onClick={() => track("quote_cta_click", { source: "cta_section" })}>
             <Button size="lg" className="rounded-full px-8 text-sm font-semibold">
-              Consultar mi viaje
+              Cotizar mi viaje
             </Button>
           </Link>
         </motion.div>

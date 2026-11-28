@@ -38,7 +38,7 @@ export function Hero() {
       ref={sectionRef}
       className="relative left-1/2 right-1/2 -mx-[50vw] w-screen max-w-none overflow-hidden min-h-screen flex flex-col items-center justify-center"
     >
-      <Navbar whatsappUrl={whatsappUrl} />
+      <Navbar />
 
       {/* Imagen con margen extra arriba para permitir el desplazamiento parallax */}
       <motion.div className="absolute inset-x-0 -top-40 bottom-0" style={{ y: imageY }}>

@@ -6,9 +6,7 @@ import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { track } from "@vercel/analytics";
 
-interface NavbarProps {
-  whatsappUrl: string;
-}
+const QUOTE_URL = "/cotizar";
 
 const NAV_LINKS = [
   { href: "#home", label: "Inicio" },
@@ -28,7 +26,7 @@ function scrollToSection(href: string) {
   }
 }
 
-export function Navbar({ whatsappUrl }: NavbarProps) {
+export function Navbar() {
   const [open, setOpen] = useState(false);
   const [showSticky, setShowSticky] = useState(false);
 
@@ -73,9 +71,9 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
               </button>
             ))}
           </nav>
-          <Link href={whatsappUrl} target={'_blank'} aria-label="Agendar por WhatsApp" onClick={() => track("whatsapp_click", { source: "navbar_hero" })}>
+          <Link href={QUOTE_URL} onClick={() => track("quote_cta_click", { source: "navbar_hero" })}>
             <span className="inline-flex h-[3.25rem] items-center rounded-full bg-background px-6 text-sm font-semibold tracking-tight text-navy-deep shadow-lg shadow-black/15 transition-all duration-200 hover:bg-mist hover:-translate-y-px cursor-pointer">
-              Consultar ahora
+              Cotizar mi viaje
             </span>
           </Link>
         </div>
@@ -123,9 +121,9 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
                     {label}
                   </button>
                 ))}
-                <Link href={whatsappUrl} target="_blank" aria-label="Agendar por WhatsApp" onClick={() => track("whatsapp_click", { source: "navbar_sticky" })}>
+                <Link href={QUOTE_URL} onClick={() => track("quote_cta_click", { source: "navbar_sticky" })}>
                   <span className="ml-1 inline-flex h-10 items-center rounded-full bg-accent px-5 text-sm font-semibold tracking-tight text-accent-foreground transition-all duration-200 hover:bg-navy-deep hover:-translate-y-px cursor-pointer">
-                    Consultar
+                    Cotizar
                   </span>
                 </Link>
               </nav>
@@ -174,11 +172,10 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
           </button>
         ))}
         <Link
-          href={whatsappUrl}
-          target={'_blank'}
+          href={QUOTE_URL}
           onClick={() => {
             setOpen(false);
-            track("whatsapp_click", { source: "mobile_menu" });
+            track("quote_cta_click", { source: "mobile_menu" });
           }}
           className={`mt-4 w-full transition-all duration-500 ${
             open ? "translate-x-0 opacity-100" : "translate-x-10 opacity-0"
@@ -186,7 +183,7 @@ export function Navbar({ whatsappUrl }: NavbarProps) {
           style={{ transitionDelay: open ? `${160 + NAV_LINKS.length * 70}ms` : "0ms" }}
         >
           <span className="inline-flex h-12 w-full items-center justify-center rounded-full bg-accent text-sm font-semibold tracking-tight text-accent-foreground shadow-soft transition-colors hover:bg-navy-deep">
-            Consultar ahora
+            Cotizar mi viaje
           </span>
         </Link>
       </div>
