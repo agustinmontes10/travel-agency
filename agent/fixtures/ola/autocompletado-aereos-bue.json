@@ -1,0 +1,145 @@
+{
+  "status": "OK",
+  "groups": [
+    {
+      "Name": "Destinos",
+      "Items": [
+        {
+          "Code": 281,
+          "Label": "<span class=\"txt\"><i>[<span class=\"hlt\">BUE</span>]</i> <span class=\"hlt\">Bue</span>nos Aires</span><span class=\"sub\"><b>Argentina</b> • Ciudad Autónoma de Buenos Aires</span>",
+          "Text": "Buenos Aires • Argentina, Ciudad Autónoma de Buenos Aires"
+        },
+        {
+          "Code": 11481,
+          "Label": "<span class=\"txt\"><i>[BUN]</i> <span class=\"hlt\">Bue</span>naventura</span><span class=\"sub\"><b>Colombia</b> • Valle del Cauca</span>",
+          "Text": "Buenaventura • Colombia, Valle del Cauca"
+        },
+        {
+          "Code": 11490,
+          "Label": "<span class=\"txt\"><i>[BAI]</i> <span class=\"hlt\">Bue</span>nos Aires</span><span class=\"sub\"><b>Costa Rica</b> • Provincia de Puntarenas</span>",
+          "Text": "Buenos Aires • Costa Rica, Provincia de Puntarenas"
+        },
+        {
+          "Code": 29521,
+          "Label": "<span class=\"txt\"><i>[OTZ]</i> Kotze<span class=\"hlt\">bue</span></span><span class=\"sub\"><b>Estados Unidos</b> • Alaska</span>",
+          "Text": "Kotzebue • Estados Unidos, Alaska"
+        },
+        {
+          "Code": 81024,
+          "Label": "<span class=\"txt\"><i>[EUO]</i> Parate<span class=\"hlt\">bue</span>no</span><span class=\"sub\"><b>Colombia</b> • Cundinamarca</span>",
+          "Text": "Paratebueno • Colombia, Cundinamarca"
+        },
+        {
+          "Code": 81683,
+          "Label": "<span class=\"txt\"><i>[PBQ]</i> Pimenta <span class=\"hlt\">Bue</span>no</span><span class=\"sub\"><b>Brasil</b> • Rondonia</span>",
+          "Text": "Pimenta Bueno • Brasil, Rondonia"
+        },
+        {
+          "Code": 543,
+          "Label": "<span class=\"txt\"><i>[BHI]</i> Bahía Blanca</span><span class=\"sub\"><b>Argentina</b> • General Marariaga</span>",
+          "Text": "Bahía Blanca • Argentina, General Marariaga"
+        },
+        {
+          "Code": 778,
+          "Label": "<span class=\"txt\"><i>[BUQ]</i> Bulawayo</span><span class=\"sub\"><b>Zimba<span class=\"hlt\">bue</span></b></span>",
+          "Text": "Bulawayo • Zimbabue"
+        },
+        {
+          "Code": 1098,
+          "Label": "<span class=\"txt\"><i>[CSZ]</i> Coronel Suarez</span><span class=\"sub\"><b>Argentina</b> • General Marariaga</span>",
+          "Text": "Coronel Suarez • Argentina, General Marariaga"
+        },
+        {
+          "Code": 1241,
+          "Label": "<span class=\"txt\"><i>[EPA]</i> El Palomar</span><span class=\"sub\"><b>Argentina</b> • General Marariaga</span>",
+          "Text": "El Palomar • Argentina, General Marariaga"
+        },
+        {
+          "Code": 1529,
+          "Label": "<span class=\"txt\"><i>[HRE]</i> Harare</span><span class=\"sub\"><b>Zimba<span class=\"hlt\">bue</span></b> • Harare Province</span>",
+          "Text": "Harare • Zimbabue, Harare Province"
+        },
+        {
+          "Code": 1709,
+          "Label": "<span class=\"txt\"><i>[JNI]</i> Junín</span><span class=\"sub\"><b>Argentina</b> • General Marariaga</span>",
+          "Text": "Junín • Argentina, General Marariaga"
+        },
+        {
+          "Code": 1832,
+          "Label": "<span class=\"txt\"><i>[LPG]</i> La Plata</span><span class=\"sub\"><b>Argentina</b> • General Marariaga</span>",
+          "Text": "La Plata • Argentina, General Marariaga"
+        },
+        {
+          "Code": 2059,
+          "Label": "<span class=\"txt\"><i>[MDQ]</i> Mar del Plata</span><span class=\"sub\"><b>Argentina</b> • General Marariaga</span>",
+          "Text": "Mar del Plata • Argentina, General Marariaga"
+        },
+        {
+          "Code": 1612,
+          "Label": "<span class=\"txt\"><i>[MDX]</i> Mercedes</span><span class=\"sub\"><b>Argentina</b> • General Marariaga</span>",
+          "Text": "Mercedes • Argentina, General Marariaga"
+        },
+        {
+          "Code": 2154,
+          "Label": "<span class=\"txt\"><i>[MJR]</i> Miramar</span><span class=\"sub\"><b>Argentina</b> • General Marariaga</span>",
+          "Text": "Miramar • Argentina, General Marariaga"
+        }
+      ]
+    },
+    {
+      "Name": "Aeropuertos",
+      "Items": [
+        {
+          "Code": 3410,
+          "Label": "<span class=\"txt\"><i>[AEP]</i> Aeroparque Internacional Jorge Newbery</span><span class=\"sub\"><b>Argentina</b> • <span class=\"hlt\">Bue</span>nos Aires</span>",
+          "Text": "Aeroparque Internacional Jorge Newbery • Argentina, Buenos Aires"
+        },
+        {
+          "Code": 286,
+          "Label": "<span class=\"txt\"><i>[EZE]</i> Aeropuerto Internacional Ezeiza</span><span class=\"sub\"><b>Argentina</b> • <span class=\"hlt\">Bue</span>nos Aires</span>",
+          "Text": "Aeropuerto Internacional Ezeiza • Argentina, Buenos Aires"
+        },
+        {
+          "Code": 82950,
+          "Label": "<span class=\"txt\"><i>[BHI]</i> Aeropuerto Comandante Espora</span><span class=\"sub\"><b>Argentina</b> • Bahía Blanca</span>",
+          "Text": "Aeropuerto Comandante Espora • Argentina, Bahía Blanca"
+        },
+        {
+          "Code": 83202,
+          "Label": "<span class=\"txt\"><i>[BUQ]</i> Aeropuerto Internacional Joshua Mqabuko Nkomo</span><span class=\"sub\"><b>Zimba<span class=\"hlt\">bue</span></b> • Bulawayo</span>",
+          "Text": "Aeropuerto Internacional Joshua Mqabuko Nkomo • Zimbabue, Bulawayo"
+        },
+        {
+          "Code": 84706,
+          "Label": "<span class=\"txt\"><i>[HRE]</i> Aeropuerto Internacional de Harare</span><span class=\"sub\"><b>Zimba<span class=\"hlt\">bue</span></b> • Harare</span>",
+          "Text": "Aeropuerto Internacional de Harare • Zimbabue, Harare"
+        },
+        {
+          "Code": 85077,
+          "Label": "<span class=\"txt\"><i>[JNI]</i> Aeropuerto Junín</span><span class=\"sub\"><b>Argentina</b> • Junín</span>",
+          "Text": "Aeropuerto Junín • Argentina, Junín"
+        },
+        {
+          "Code": 11508,
+          "Label": "<span class=\"txt\"><i>[BFO]</i> Buffalo Range Airport</span><span class=\"sub\"><b>Zimba<span class=\"hlt\">bue</span></b> • Provincia de Masvingo</span>",
+          "Text": "Buffalo Range Airport • Zimbabue, Provincia de Masvingo"
+        },
+        {
+          "Code": 84108,
+          "Label": "<span class=\"txt\"><i>[EUQ]</i> Evelio Javier Airport</span><span class=\"sub\"><b>Filipinas</b> • San Jose de <span class=\"hlt\">Bue</span>navista</span>",
+          "Text": "Evelio Javier Airport • Filipinas, San Jose de Buenavista"
+        },
+        {
+          "Code": 84768,
+          "Label": "<span class=\"txt\"><i>[HWN]</i> Hwange National Park Airport</span><span class=\"sub\"><b>Zimba<span class=\"hlt\">bue</span></b> • Matabelelandia Septentrional</span>",
+          "Text": "Hwange National Park Airport • Zimbabue, Matabelelandia Septentrional"
+        },
+        {
+          "Code": 84531,
+          "Label": "<span class=\"txt\"><i>[GWE]</i> Thornhill Airport</span><span class=\"sub\"><b>Zimba<span class=\"hlt\">bue</span></b> • Gweru</span>",
+          "Text": "Thornhill Airport • Zimbabue, Gweru"
+        }
+      ]
+    }
+  ]
+}

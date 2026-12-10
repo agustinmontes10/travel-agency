@@ -1,0 +1,15 @@
+{
+  "status": "OK",
+  "items": [
+    {
+      "Code": "RIO",
+      "Label": "<span class=\"txt\"><i>[RIO]</i> <span class=\"hlt\">Rio De Janeiro</span></span><span class=\"sub\"><b>Brasil</b> • Estado de Río de Janeiro</span>",
+      "Text": "Rio De Janeiro • Brasil, Estado de Río de Janeiro"
+    },
+    {
+      "Code": "GIG",
+      "Label": "<span class=\"txt\"><i>[GIG]</i> <span class=\"hlt\">Rio De Janeiro</span> Galeaho</span><span class=\"sub\"><b>Brasil</b> • Río de Janeiro</span>",
+      "Text": "Rio De Janeiro Galeaho • Brasil, Río de Janeiro"
+    }
+  ]
+}

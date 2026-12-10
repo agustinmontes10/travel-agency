@@ -1,0 +1,80 @@
+{
+  "status": "OK",
+  "groups": [
+    {
+      "Name": "Destinos",
+      "Items": [
+        {
+          "Code": 2695,
+          "Label": "<span class=\"txt\"><i>[RIO]</i> <span class=\"hlt\">Río de Janeiro</span></span><span class=\"sub\"><b>Brasil</b> • Estado de Río de Janeiro</span>",
+          "Text": "Río de Janeiro • Brasil, Estado de Río de Janeiro"
+        },
+        {
+          "Code": 11859,
+          "Label": "<span class=\"txt\"><i>[BZC]</i> Búzios</span><span class=\"sub\"><b>Brasil</b> • Estado de <span class=\"hlt\">Río de Janeiro</span></span>",
+          "Text": "Búzios • Brasil, Estado de Río de Janeiro"
+        },
+        {
+          "Code": 800,
+          "Label": "<span class=\"txt\"><i>[CFB]</i> Cabo Frío</span><span class=\"sub\"><b>Brasil</b> • Estado de <span class=\"hlt\">Río de Janeiro</span></span>",
+          "Text": "Cabo Frío • Brasil, Estado de Río de Janeiro"
+        },
+        {
+          "Code": 12478,
+          "Label": "<span class=\"txt\"><i>[CAW]</i> Campos</span><span class=\"sub\"><b>Brasil</b> • Estado de <span class=\"hlt\">Río de Janeiro</span></span>",
+          "Text": "Campos • Brasil, Estado de Río de Janeiro"
+        },
+        {
+          "Code": 62561,
+          "Label": "<span class=\"txt\"><i>[ITP]</i> Itaperuna</span><span class=\"sub\"><b>Brasil</b> • Estado de <span class=\"hlt\">Río de Janeiro</span></span>",
+          "Text": "Itaperuna • Brasil, Estado de Río de Janeiro"
+        },
+        {
+          "Code": 1993,
+          "Label": "<span class=\"txt\"><i>[MEA]</i> Macaé</span><span class=\"sub\"><b>Brasil</b> • Estado de <span class=\"hlt\">Río de Janeiro</span></span>",
+          "Text": "Macaé • Brasil, Estado de Río de Janeiro"
+        },
+        {
+          "Code": 45883,
+          "Label": "<span class=\"txt\"><i>[REZ]</i> Resende</span><span class=\"sub\"><b>Brasil</b> • Estado de <span class=\"hlt\">Río de Janeiro</span></span>",
+          "Text": "Resende • Brasil, Estado de Río de Janeiro"
+        }
+      ]
+    },
+    {
+      "Name": "Aeropuertos",
+      "Items": [
+        {
+          "Code": 83310,
+          "Label": "<span class=\"txt\"><i>[CAW]</i> Aeroporto Bartolomeu Lisandro</span><span class=\"sub\"><b>Brasil</b> • Campos dos Goytacazes</span>",
+          "Text": "Aeroporto Bartolomeu Lisandro • Brasil, Campos dos Goytacazes"
+        },
+        {
+          "Code": 84954,
+          "Label": "<span class=\"txt\"><i>[ITP]</i> Aeroporto Regional de Itaperuna</span><span class=\"sub\"><b>Brasil</b> • Itaperuna</span>",
+          "Text": "Aeroporto Regional de Itaperuna • Brasil, Itaperuna"
+        },
+        {
+          "Code": 87173,
+          "Label": "<span class=\"txt\"><i>[REZ]</i> Aeroporto de Resende</span><span class=\"sub\"><b>Brasil</b> • Resende</span>",
+          "Text": "Aeroporto de Resende • Brasil, Resende"
+        },
+        {
+          "Code": 87424,
+          "Label": "<span class=\"txt\"><i>[SDU]</i> Aeropuerto Santos Dumont</span><span class=\"sub\"><b>Brasil</b> • <span class=\"hlt\">Río de Janeiro</span></span>",
+          "Text": "Aeropuerto Santos Dumont • Brasil, Río de Janeiro"
+        },
+        {
+          "Code": 83399,
+          "Label": "<span class=\"txt\"><i>[CFB]</i> Cabo Frio International Airport</span><span class=\"sub\"><b>Brasil</b> • Cabo Frío</span>",
+          "Text": "Cabo Frio International Airport • Brasil, Cabo Frío"
+        },
+        {
+          "Code": 55428,
+          "Label": "<span class=\"txt\"><i>[GIG]</i> RIO Galeão - Tom Jobim International Airport</span><span class=\"sub\"><b>Brasil</b> • <span class=\"hlt\">Río de Janeiro</span></span>",
+          "Text": "RIO Galeão - Tom Jobim International Airport • Brasil, Río de Janeiro"
+        }
+      ]
+    }
+  ]
+}

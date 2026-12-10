@@ -1,6 +1,6 @@
 # Bot de cotizaciones MT Turismo — Estado del proyecto
 
-_Última actualización: 2026-12-09_
+_Última actualización: 2026-12-09 (fixtures extraídos)_
 
 Asistente interno que navega **OLA Mayorista** (ola.com.ar) con la cuenta de MT Turismo, busca vuelos, hoteles y traslados según pedidos en lenguaje natural de la agente, y arma cotizaciones con precios **netos**. Solo busca y cotiza: no reserva, no paga, no emite.
 
@@ -47,7 +47,7 @@ Graba automáticamente una sesión manual en OLA: capturas + HTML de cada pantal
 
 ### 2.2 Sesión capturada con Iara — 2026-12-06
 
-Carpeta: `agent/capture/sesiones/2026-12-06-15-37-56/` (147 MB, local, **no borrar hasta extraer fixtures**).
+Carpeta: `agent/capture/sesiones/2026-12-06-15-37-56/` (147 MB, local, gitignoreada). Lo necesario ya está extraído y sanitizado en `agent/fixtures/ola/` — **usar los fixtures, no esta carpeta**.
 
 Recorrido: login (+2FA) → vuelos BUE→RIO 2 adultos, comparó 8–16/03/2027 (8 noches) vs 8–15/03/2027 (7 noches) → hoteles Río 8–15/03 → "Ver más tarifas" de Augusto's Copacabana → traslados Río 08/03.
 
@@ -83,9 +83,9 @@ Archivos clave:
 
 ### Próximos pasos (en orden sugerido; B, C y D pueden ir en paralelo)
 
-**A. Fixtures** (bloquea C)
-- Extraer de la sesión solo los HTML/fragmentos de resultados a `agent/fixtures/ola/` **sin cookies ni tokens**, revisarlos y commitearlos.
-- Después, borrar `agent/capture/sesiones/2026-12-06-15-37-56/`.
+**A. Fixtures** — ✅ hecho (2026-12-09)
+- 12 fixtures sanitizados en [`agent/fixtures/ola/`](./fixtures/ola/README.md) (login, 2FA, vuelos ×3, hoteles, tarifas de hotel, traslados, autocompletados ×4), generados con `agent/capture/extraer-fixtures.mjs` desde `manifest.json`. Verificado: sin nombre/email del usuario, sin scripts ni ID de sesión.
+- La sesión original sigue en `agent/capture/sesiones/2026-12-06-15-37-56/` (local, gitignoreada). Se puede borrar cuando ya no haga falta volver a extraer nada.
 
 **B. Base de datos + UI** (independiente de OLA)
 - Esquema Prisma: `Quote`, `QuoteMessage`, `QuoteItem` (tipo vuelo/hotel/traslado, estado `opcion|aprobado|descartado`, neto, moneda, `consultadoEn`, referencia/URL de OLA), `Job` (estado, progreso, `requiere_intervencion`).
