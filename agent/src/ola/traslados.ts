@@ -1,5 +1,6 @@
 import { load, clean, type Sel } from "./util.ts";
 import { leerCancelacion, leerDetalleTarifa, leerPrecioListado } from "./comun.ts";
+import { requerir, validar, verificarPagina } from "./errores.ts";
 import { ResultadoTrasladosSchema, type ResultadoTraslados } from "./schemas.ts";
 
 /**
@@ -10,11 +11,12 @@ import { ResultadoTrasladosSchema, type ResultadoTraslados } from "./schemas.ts"
 export function parseTraslados(html: string): ResultadoTraslados {
   const $ = load(html);
   const traslados: ResultadoTraslados["traslados"] = [];
+  verificarPagina($, "traslados", [".transfer"]);
   $(".transfer").each((_, el) => {
     const t = $(el);
     const tarifa: Sel = t.find(".trasladotarifa").first();
     const detalle = leerDetalleTarifa($, tarifa);
-    const id = (t.attr("id") ?? "").replace(/^transfer-/, "");
+    const id = requerir("traslados", "id del traslado", (t.attr("id") ?? "").replace(/^transfer-/, ""), "un traslado");
     const modal = id ? $(`.traslados-modal-${id}`).first() : t.find(".traslados-modal-info");
     const info = clean(modal.find(".info").first().text()).replace(/^Información adicional\s*/i, "") || null;
     traslados.push({
@@ -30,5 +32,5 @@ export function parseTraslados(html: string): ResultadoTraslados {
     });
   });
   const total = clean($("body").text()).match(/(\d+)\s+traslados encontrados/i)?.[1];
-  return ResultadoTrasladosSchema.parse({ totalEncontrados: total ? Number(total) : null, traslados });
+  return validar("traslados", () => ResultadoTrasladosSchema.parse({ totalEncontrados: total ? Number(total) : null, traslados }));
 }

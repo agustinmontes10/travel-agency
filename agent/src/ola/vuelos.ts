@@ -2,6 +2,7 @@ import {
   load, clean, parseDinero, parseNumero, parseFechaLarga, parseDiaMesAbrev, parseDuracionMin, iso, redondear2,
   type Doc, type Sel,
 } from "./util.ts";
+import { requerir, validar, verificarPagina } from "./errores.ts";
 import {
   ResultadoVuelosSchema,
   type DesgloseVuelo, type Equipaje, type FamiliaTarifaria, type Segmento, type Tramo, type Vuelo,
@@ -194,10 +195,9 @@ function leerFamilias($: Doc, vuelo: Sel, netoVuelo: number | null, pax: number)
 
 const BOILERPLATE = /Para la compra de tus vuelos.*?lo requiera\.?/is;
 
-function leerVuelo($: Doc, el: Sel, indice: number): Vuelo | null {
+function leerVuelo($: Doc, el: Sel, indice: number): Vuelo {
   const grupos = el.find(".bf-tramo-group");
-  const ida = grupos.length ? leerTramo($, grupos.eq(0), "ida") : null;
-  if (!ida) return null;
+  const ida = requerir("vuelos", "tramo de ida", grupos.length ? leerTramo($, grupos.eq(0), "ida") : null, `el resultado #${indice}`);
   const vuelta = grupos.length > 1 ? leerTramo($, grupos.eq(1), "vuelta") : null;
 
   const tarifa = el.find(".tarifa").first();
@@ -206,7 +206,7 @@ function leerVuelo($: Doc, el: Sel, indice: number): Vuelo | null {
   const netoTxt = clean(tarifa.find(".tarifa-total").first().text());
   const netoVisible = parseDinero(netoTxt.replace(/^.*?Neto Total a pagar/i, "")).monto ?? parseDinero(tarifa.find(".tot .v").first().text()).monto;
   const dataPrice = parseNumero(el.attr("data-price"));
-  const netoTotal = dataPrice ?? netoVisible;
+  const netoTotal = requerir("vuelos", "neto total", dataPrice ?? netoVisible, `el resultado #${indice}`);
   const moneda = parseDinero(tarifa.find(".tot .v").first().text()).moneda;
 
   let familias = leerFamilias($, el, netoTotal, pax);
@@ -269,9 +269,9 @@ function leerVuelo($: Doc, el: Sel, indice: number): Vuelo | null {
 export function parseVuelos(html: string): ResultadoVuelos {
   const $ = load(html);
   const vuelos: Vuelo[] = [];
+  verificarPagina($, "vuelos", [".vuelo"]);
   $(".vuelo").each((i, el) => {
-    const v = leerVuelo($, $(el), i);
-    if (v) vuelos.push(v);
+    vuelos.push(leerVuelo($, $(el), i));
   });
-  return ResultadoVuelosSchema.parse({ vuelos });
+  return validar("vuelos", () => ResultadoVuelosSchema.parse({ vuelos }));
 }

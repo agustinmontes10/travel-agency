@@ -1,7 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { fixture } from "./fixtures.ts";
-import { parseAutocompletado, parseHoteles, parseTarifasHotel, parseTraslados, parseVuelos } from "./index.ts";
+import {
+  ParseError, parseAutocompletado, parseHoteles, parseTarifasHotel, parseTraslados, parseVuelos,
+  urlHoteles, urlTarifasHotel, urlTraslados, urlVuelos,
+} from "./index.ts";
 import { parseNumero } from "./util.ts";
 
 test("parseNumero entiende es-AR y decimales con punto", () => {
@@ -208,4 +211,42 @@ test("vuelos JetSMART 8 noches: BASIC 777 sin carry on, LIGHT 927 con carry on",
   assert.ok(l);
   const fam = l.familias.find((f) => f.nombre === "LIGHT")!;
   assert.equal(fam.equipaje.carryOn, true);
+});
+
+test("errores claros: página de login = sesión vencida, HTML ajeno = estructura", () => {
+  const login = fixture("login-formulario.html");
+  for (const parser of [parseVuelos, parseHoteles, parseTraslados, parseTarifasHotel]) {
+    assert.throws(() => parser(login), (e: unknown) => e instanceof ParseError && e.causa === "sesion-vencida");
+  }
+  // sin resultados y sin ser el login: lista vacía, no error
+  assert.deepEqual(parseVuelos("<html><body></body></html>").vuelos, []);
+  assert.throws(() => parseTarifasHotel('{"status":"ERROR"}'), ParseError);
+  assert.throws(() => parseAutocompletado('{"status":"ERROR"}'), ParseError);
+});
+
+test("errores claros: si cambia el HTML de un resultado, dice qué campo falta", () => {
+  const roto = '<div class="vuelo" data-price="100"><div class="tramos"></div></div>';
+  assert.throws(() => parseVuelos(roto), /vuelos\] falta "tramo de ida" en el resultado #0/);
+});
+
+test("urls: reproducen los deep-links de la sesión grabada", () => {
+  assert.equal(
+    urlVuelos({ origen: 281, destino: 2695, ida: "2027-03-08", vuelta: "2027-03-16", pasajeros: { adultos: 2 }, aerolinea: "WJ", escalas: 1 }),
+    "/buscar/aereos?des=281.2695&dte=2027-03-08.2027-03-16&pax=2.0.0&usd=1&sup=WJ&seg=1",
+  );
+  assert.equal(
+    urlVuelos({ origen: 281, destino: 2695, ida: "2027-03-08", vuelta: "2027-03-15", pasajeros: { adultos: 2, menores: 1 } }),
+    "/buscar/aereos?des=281.2695&dte=2027-03-08.2027-03-15&pax=2.1.0&usd=1",
+  );
+  assert.equal(
+    urlHoteles({ destino: 2695, entrada: "2027-03-08", salida: "2027-03-15", pasajeros: 2 }),
+    "/buscar/hoteles?des=2695&dte=2027-03-08.2027-03-15&pax=2",
+  );
+  assert.equal(
+    urlTarifasHotel({ destino: 2695, entrada: "2027-03-08", salida: "2027-03-15", pasajeros: 2, hotelId: "12176" }),
+    "/buscar/tarifasHoteles?des=2695&dte=2027-03-08.2027-03-15&pax=2&code=12176",
+  );
+  assert.equal(urlTraslados({ destino: "RIO", fecha: "2027-03-08", adultos: 2 }), "/buscar/traslados?des=RIO&dte=2027-03-08&pax=2.0");
+  assert.throws(() => urlVuelos({ origen: 1, destino: 2, ida: "08/03/2027", vuelta: "2027-03-16", pasajeros: { adultos: 2 } }));
+  assert.throws(() => urlHoteles({ destino: 1, entrada: "2027-03-08", salida: "2027-03-09", pasajeros: 0 }));
 });

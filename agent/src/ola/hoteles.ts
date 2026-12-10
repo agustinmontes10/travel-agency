@@ -1,5 +1,6 @@
 import { load, clean, parseNumero, type Doc, type Sel } from "./util.ts";
 import { leerCancelacion, leerDetalleTarifa, leerPrecioListado } from "./comun.ts";
+import { ParseError, requerir, validar, verificarPagina } from "./errores.ts";
 import {
   ResultadoHotelesSchema,
   ResultadoTarifasHotelSchema,
@@ -68,10 +69,12 @@ export function parseHoteles(html: string): ResultadoHoteles {
   const $ = load(html);
   const mapa = leerMapa($);
   const hoteles: ResultadoHoteles["hoteles"] = [];
+  verificarPagina($, "hoteles", [".hotel-info"]);
   $(".hotel").each((_, el) => {
     const hotel = $(el);
     if (!hotel.find(".hotel-info").length || !hotel.find(".hotel-tarifa").length) return;
     const info = leerInfoHotel($, hotel);
+    requerir("hoteles", "id del hotel", info.id, `el hotel "${info.nombre}"`);
     if (!info.id) return;
     const m = mapa[`h${info.id}`];
     hoteles.push({
@@ -85,7 +88,7 @@ export function parseHoteles(html: string): ResultadoHoteles {
     });
   });
   const total = clean($("body").text()).match(/de\s+(\d+)\s+hoteles encontrados/i)?.[1];
-  return ResultadoHotelesSchema.parse({ totalEncontrados: total ? Number(total) : null, hoteles });
+  return validar("hoteles", () => ResultadoHotelesSchema.parse({ totalEncontrados: total ? Number(total) : null, hoteles }));
 }
 
 /**
@@ -95,10 +98,12 @@ export function parseHoteles(html: string): ResultadoHoteles {
  */
 export function parseTarifasHotel(respuesta: string): ResultadoTarifasHotel {
   const m = respuesta.match(/^\s*\{[^}]*"status"\s*:\s*"([^"]+)"[^}]*\}/);
-  if (m && m[1] !== "OK") throw new Error(`tarifasHoteles con status ${m[1]}`);
+  if (m && m[1] !== "OK") throw new ParseError("tarifasHotel", "estructura", `status ${m[1]}`);
   const html = m ? respuesta.slice(m[0].length) : respuesta;
   const $ = load(html);
+  verificarPagina($, "tarifasHotel", [".hotel-info"]);
   const cab = $(".hotel").first();
+  requerir("tarifasHotel", "cabecera del hotel", cab.find(".hotel-info").length ? true : null, "la respuesta");
   const info = leerInfoHotel($, cab);
   const tarifas: TarifaHotel[] = [];
   const destacada = cab.find(".hotel-tarifa").first();
@@ -107,7 +112,7 @@ export function parseTarifasHotel(respuesta: string): ResultadoTarifasHotel {
     tarifas.push(leerTarifa($, $(el)));
   });
   const total = $("#contador_tarifas").attr("data-total");
-  return ResultadoTarifasHotelSchema.parse({
+  return validar("tarifasHotel", () => ResultadoTarifasHotelSchema.parse({
     hotel: {
       id: info.id,
       nombre: info.nombre,
@@ -117,6 +122,6 @@ export function parseTarifasHotel(respuesta: string): ResultadoTarifasHotel {
     },
     totalInformado: total ? Number(total) : null,
     tarifas,
-  });
+  }));
 }
 

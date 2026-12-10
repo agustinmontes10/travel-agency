@@ -1,4 +1,5 @@
 import { load, clean } from "./util.ts";
+import { ParseError } from "./errores.ts";
 import { DestinoSchema, type Destino } from "./schemas.ts";
 
 type Item = { Code: string | number; Label?: string; Text?: string };
@@ -33,7 +34,7 @@ export function parseAutocompletado(json: string | unknown): Destino[] {
     groups?: { Name?: string; Items?: Item[] }[];
     items?: Item[];
   };
-  if (data.status && data.status !== "OK") throw new Error(`Autocompletado con status ${data.status}`);
+  if (data.status && data.status !== "OK") throw new ParseError("autocompletado", "estructura", `status ${data.status}`);
   const out: Destino[] = [];
   for (const g of data.groups ?? []) for (const it of g.Items ?? []) out.push(aDestino(it, g.Name ?? null));
   for (const it of data.items ?? []) out.push(aDestino(it, null));
