@@ -1,0 +1,31 @@
+{
+  "status": "OK",
+  "groups": [
+    {
+      "Name": "Ciudades",
+      "Items": [
+        {
+          "Code": 2695,
+          "Label": "<span class=\"txt\"><span class=\"hlt\">Río de Janeiro</span></span><span class=\"sub\"><b>Brasil</b> • Estado de Río de Janeiro</span>",
+          "Text": "Río de Janeiro • Brasil, Estado de Río de Janeiro",
+          "countryCode": [
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Otros destinos",
+      "Items": [
+        {
+          "Code": 74348,
+          "Label": "<span class=\"txt\">Feria Saara de <span class=\"hlt\">Río de Janeiro</span></span><span class=\"sub\"><b>Brasil</b></span>",
+          "Text": "Feria Saara de Río de Janeiro • Brasil",
+          "countryCode": [
+            32
+          ]
+        }
+      ]
+    }
+  ]
+}

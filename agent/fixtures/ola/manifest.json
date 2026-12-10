@@ -1,0 +1,62 @@
+[
+  {
+    "to": "login-formulario.html",
+    "from": "pantallas/0009-p1.html",
+    "desc": "Home con el formulario de 'Ingreso agencias' abierto (usuario/contraseña)."
+  },
+  {
+    "to": "login-2fa.html",
+    "from": "pantallas/0015-p1.html",
+    "desc": "Pantalla del código 2FA de 6 dígitos (inputs name=login:2fa[])."
+  },
+  {
+    "to": "vuelos-bue-rio-8n-jetsmart-basic.html.gz",
+    "from": "pantallas/0024-p1.html",
+    "desc": "/buscar/aereos?des=281.2695&dte=2027-03-08.2027-03-16&pax=2.0.0&usd=1&sup=WJ&seg=1 — filtrado JetSMART directo, tarifa BASIC (USD 777) seleccionada."
+  },
+  {
+    "to": "vuelos-bue-rio-8n-jetsmart-light.html.gz",
+    "from": "pantallas/0025-p1.html",
+    "desc": "Igual que el anterior, con el panel de familias tarifarias abierto y LIGHT (mochila + carry on, USD 927) seleccionada."
+  },
+  {
+    "to": "vuelos-bue-rio-7n-gol.html.gz",
+    "from": "pantallas/0037-p1.html",
+    "desc": "/buscar/aereos?des=281.2695&dte=2027-03-08.2027-03-15&pax=2.0.0&usd=1&sup=G3&seg=1 — GOL, todas las alternativas cargadas, LIGHT (USD 794). Incluye 'Detalle de tarifa' con Neto Total a pagar."
+  },
+  {
+    "to": "hoteles-rio.html.gz",
+    "from": "pantallas/0043-p1.html",
+    "desc": "/buscar/hoteles?des=2695&dte=2027-03-08.2027-03-15&pax=2 — 50 de 310 hoteles. Cada tarifa trae embebido el detalle con TOTAL A PAGAR A OLA. textarea[name=map_locations] tiene JSON con lat/lon/categoría."
+  },
+  {
+    "to": "hotel-tarifas-augustos-12176.html",
+    "fromXhr": { "url": "tarifasHoteles", "minBody": 100000 },
+    "desc": "Respuesta XHR de 'Ver más tarifas' de Augusto's Copacabana (code=12176): 99 tarifas con régimen, habitación y TOTAL A PAGAR A OLA. Empieza con {\"status\":\"OK\"} seguido de HTML."
+  },
+  {
+    "to": "traslados-rio.html",
+    "from": "pantallas/0048-p1.html",
+    "desc": "/buscar/traslados?des=RIO&dte=2027-03-08&pax=2.0 — 65 traslados, con detalle TOTAL A PAGAR A OLA embebido."
+  },
+  {
+    "to": "autocompletado-aereos-bue.json",
+    "fromXhr": { "url": "/buscar/aereos$", "post": "q=BUE" },
+    "desc": "Autocompletado de vuelos para 'BUE' (Buenos Aires = 281)."
+  },
+  {
+    "to": "autocompletado-aereos-rio.json",
+    "fromXhr": { "url": "/buscar/aereos$", "post": "q=RIO DE JANEIRO" },
+    "desc": "Autocompletado de vuelos para 'RIO DE JANEIRO' (2695)."
+  },
+  {
+    "to": "autocompletado-hoteles-rio.json",
+    "fromXhr": { "url": "/buscar/hoteles$", "post": "q=RIO DE JANEIRO" },
+    "desc": "Autocompletado de hoteles para 'RIO DE JANEIRO' (2695)."
+  },
+  {
+    "to": "autocompletado-traslados-rio.json",
+    "fromXhr": { "url": "/buscar/traslados$", "post": "q=RIO DE JANEIRO" },
+    "desc": "Autocompletado de traslados para 'RIO DE JANEIRO' (código 'RIO')."
+  }
+]

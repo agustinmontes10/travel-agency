@@ -43,3 +43,7 @@ next-env.d.ts
 /src/generated/prisma
 
 .vercel
+
+# capturas de sesiones en OLA (contienen cookies y posibles credenciales)
+/agent/capture/sesiones/
+/agent/capture/node_modules/
