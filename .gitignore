@@ -47,3 +47,4 @@ next-env.d.ts
 # capturas de sesiones en OLA (contienen cookies y posibles credenciales)
 /agent/capture/sesiones/
 /agent/capture/node_modules/
+/agent/node_modules/
