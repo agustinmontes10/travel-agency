@@ -1,0 +1,11 @@
+{
+  "name": "ola-capture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capturar": "node capture.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.65.2"
+  }
+}

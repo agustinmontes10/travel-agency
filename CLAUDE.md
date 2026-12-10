@@ -52,6 +52,10 @@ Implemented features:
 - **`packages`** — CRUD for travel packages (`title`, `image`, `months: Int[]`, `type: NACIONAL | INTERNACIONAL`). Fully wired to the database (no mocks). `service.ts` exposes both `listPackages()` (all, filterable by `month`/`type`/`title`) and `listPackagesPaginated()`. Image uploads go through `src/lib/storage.ts` (Supabase Storage `packages` bucket) — actions upload the file first, then persist the returned public URL.
 - **`landing`** — presentational sections only (`Hero`, `Navbar`, `ServicesSection`, `CtaSection`, `ContactSection`), no schemas/repository/service/actions of its own. `PublicPackagesSection` (in `features/packages/components/`) is what actually renders live package data on the landing page.
 
+### Bot de cotizaciones (`agent/`) — en desarrollo
+
+Asistente interno que navega OLA Mayorista para armar cotizaciones netas. **Antes de trabajar en esto, leer `agent/ESTADO.md`** (decisiones, hallazgos sobre OLA y próximos pasos). UI planeada en `/admin/cotizador` (`src/features/cotizador/`); ejecución en un worker aparte dentro de `agent/`. `agent/capture/` es una herramienta para grabar sesiones manuales en OLA; `agent/capture/sesiones/` está gitignoreado porque contiene cookies.
+
 ### Shared UI components (`src/components/ui/`)
 
 Reusable primitives: `Button`, `Input`, `Card`/`CardHeader`/`CardTitle`/`CardDescription`, `PageShell`. All exported from `src/components/ui/index.ts` barrel — import from `@/components/ui`, not individual files.
