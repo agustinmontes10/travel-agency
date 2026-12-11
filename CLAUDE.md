@@ -66,6 +66,7 @@ Reusable primitives: `Button`, `Input`, `Card`/`CardHeader`/`CardTitle`/`CardDes
 - Singleton pattern in `src/lib/db.ts` using `PrismaPg` adapter over a `pg.Pool`, connecting via `DATABASE_URL` (Supabase pooler, used at runtime).
 - `prisma.config.ts` (Prisma 7 style, replaces the `datasource url` in `schema.prisma`) uses `DIRECT_URL` (non-pooled) for migrations.
 - Single `Package` model: `id` (cuid), `title`, `image` (URL string), `months` (`Int[]`), `type` (`PackageType` enum: `NACIONAL`/`INTERNACIONAL`), `createdAt`.
+- Bot de cotizaciones: `Quote` (una conversación), `QuoteMessage` (chat), `QuoteItem` (opción de vuelo/hotel/traslado con neto en USD, estado `OPCION|APROBADO|DESCARTADO`, `consultedAt`, enlace a OLA y `data` JSON del lector) y `Job` (cola web → worker, con `REQUIERE_INTERVENCION` para 2FA). El cotizador manual (`features/quotes`) usa `ManualQuote`, la tabla que antes se llamaba `Quote`, hasta que se retire (tarea 9.4).
 
 ### Environment variables
 
