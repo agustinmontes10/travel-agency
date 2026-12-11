@@ -92,8 +92,13 @@ Archivos clave:
 - Feature `src/features/cotizador/` siguiendo el patrón del repo (schemas / repository / service / actions / components).
 - Vista `/admin/cotizador`: listado de cotizaciones, chat, tarjetas de opciones con botón "Aprobar", pedido de código 2FA.
 
-**C. Parsers** (con fixtures, sin tocar OLA)
-- `parseVuelos`, `parseHoteles`, `parseTarifasHotel`, `parseTraslados`, `parseAutocompletado` → objetos tipados con Zod. Tests contra fixtures.
+**C. Parsers** — ✅ hecho (2026-12-10), en [`agent/src/ola/`](./src/ola/)
+- `parseVuelos`, `parseHoteles`, `parseTarifasHotel`, `parseTraslados`, `parseAutocompletado` → objetos validados con Zod (`schemas.ts`). Reciben el HTML/JSON crudo y no tocan la red.
+- `urls.ts` arma los deep-links de búsqueda (`urlVuelos`, `urlHoteles`, `urlTarifasHotel`, `urlTraslados`); `errores.ts` define `ParseError` (`causa`: `estructura` si OLA cambió el HTML y dice qué campo falta, `sesion-vencida` si la página devuelta es el login).
+- Tests contra los 12 fixtures: `cd agent && npm install && npm test` (`npm run typecheck` para tipos).
+- Reglas que respetan los parsers: el precio del listado (`precioListado`) es la **venta**; el neto es `netoTotal` = "TOTAL A PAGAR A OLA" (hoteles/traslados) o "Neto Total a pagar" (vuelos). Si OLA no muestra el desglose, el neto queda en `null`, nunca se reemplaza por la venta.
+- Vuelos: la página trae todos los resultados y oculta los que no pasan el filtro (`&sup=`, `&seg=`); cada vuelo trae `visible`. Cada familia tarifaria (BASIC/LIGHT/FULL…) trae su neto, equipaje (`mochila`/`carryOn`/`valija`), qué incluye, qué cuesta aparte y qué no permite. `netoPorPersona` es el promedio (neto total / pasajeros).
+- Pendiente de los parsers: no hay fixtures de escalas con menores/infantes, varias habitaciones ni la vuelta con otra aerolínea; al aparecer habrá que ampliar los tests.
 
 **D. Worker** (con herramientas mockeadas primero)
 - Cola de `Job`s, loop del agente LLM con tool use, herramientas falsas con la misma forma que las reales.
