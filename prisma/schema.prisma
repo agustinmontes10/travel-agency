@@ -36,21 +36,23 @@ model Package {
   createdAt DateTime    @default(now())
 }
 
-model Quote {
-  id                 String    @id @default(cuid())
-  clientName         String
-  destination        String    @default("")
-  passengers         Int       @default(1)
-  validUntil         DateTime? @db.Date
-  notes              String    @default("")
+// Cotizador manual (versión anterior). Se conserva hasta que el bot lo reemplace
+// por completo (tareas 2.2 y 9.4 del tablero). Es la tabla que antes se llamaba "Quote".
+model ManualQuote {
+  id          String    @id @default(cuid())
+  clientName  String
+  destination String    @default("")
+  passengers  Int       @default(1)
+  validUntil  DateTime? @db.Date
+  notes       String    @default("")
 
   // Alternativas (validadas con Zod en features/quotes/schemas.ts)
-  flights            Json
-  hotels             Json
-  transfers          Json
+  flights   Json
+  hotels    Json
+  transfers Json
 
-  assistanceType     String    @default("")
-  assistancePrice    Float     @default(0)
+  assistanceType  String @default("")
+  assistancePrice Float  @default(0)
 
   // Alternativa elegida de cada rubro (ids dentro de los JSON). Traslados es opcional.
   selectedFlightId   String
@@ -58,10 +60,180 @@ model Quote {
   selectedTransferId String?
 
   // Snapshot de lo calculado al guardar (USD)
-  commissionPct      Float     @default(0)
-  netTotal           Float
-  total              Float
+  commissionPct Float @default(0)
+  netTotal      Float
+  total         Float
 
-  createdAt          DateTime  @default(now())
-  updatedAt          DateTime  @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ─── Bot de cotizaciones ─────────────────────────────────────────────────────
+// La web (/admin/cotizador) escribe mensajes y encola Jobs; el worker de agent/
+// los toma, consulta OLA y guarda las opciones como QuoteItem. Todo en USD.
+
+enum QuoteStatus {
+  ABIERTA // en conversación con el bot
+  CERRADA // la agente dio por terminada la cotización
+  ARCHIVADA
+}
+
+// Una cotización = una conversación con el bot (§10: se puede retomar).
+model Quote {
+  id               String      @id @default(cuid())
+  // Nombre que le asigna la agente (§10), ej. "Río marzo - Pérez"
+  name             String      @default("")
+  // Datos del pedido que el bot va completando; sirven para buscar (§10)
+  passengerName    String      @default("")
+  origin           String      @default("")
+  destination      String      @default("")
+  departureDate    DateTime?   @db.Date
+  returnDate       DateTime?   @db.Date
+  adults           Int         @default(0)
+  children         Int         @default(0)
+  childrenAges     Int[]       @default([])
+  infants          Int         @default(0)
+  status           QuoteStatus @default(ABIERTA)
+  // Comisión opcional (§8): nunca modifica los netos guardados en QuoteItem
+  commissionPct    Float?
+  commissionAmount Float?
+  notes            String      @default("")
+
+  messages QuoteMessage[]
+  items    QuoteItem[]
+  jobs     Job[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([updatedAt])
+  @@index([destination])
+  @@index([departureDate])
+}
+
+enum QuoteMessageRole {
+  AGENTE // la agente de MT Turismo
+  BOT // respuesta del asistente
+  SISTEMA // avisos: errores de OLA, sesión vencida, pedido de 2FA, etc.
+}
+
+model QuoteMessage {
+  id        String           @id @default(cuid())
+  quoteId   String
+  quote     Quote            @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  role      QuoteMessageRole
+  content   String
+  // Datos estructurados para la UI (ej. ids de QuoteItem a mostrar como tarjetas)
+  data      Json?
+  // Job que generó este mensaje (si lo generó el worker)
+  jobId     String?
+  job       Job?             @relation(fields: [jobId], references: [id], onDelete: SetNull)
+  items     QuoteItem[]
+  createdAt DateTime         @default(now())
+
+  @@index([quoteId, createdAt])
+}
+
+enum QuoteItemType {
+  VUELO
+  HOTEL
+  TRASLADO
+}
+
+enum QuoteItemStatus {
+  OPCION // presentada a la agente, sin elegir
+  APROBADO // elegida por la agente (§4.5, §10)
+  DESCARTADO // descartada o reemplazada por una modificación (§9)
+}
+
+// Un servicio encontrado en OLA. Los importes los extrae código, nunca el LLM (§13).
+model QuoteItem {
+  id               String          @id @default(cuid())
+  quoteId          String
+  quote            Quote           @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  type             QuoteItemType
+  status           QuoteItemStatus @default(OPCION)
+  // Orden de presentación dentro de una tanda de opciones
+  position         Int             @default(0)
+  // Resumen de una línea para listados, ej. "LATAM directo 08/03–15/03, BASIC"
+  summary          String
+  // Neto total para todos los pasajeros y por persona (§8). En hoteles y
+  // traslados es "Total a pagar a OLA" (§5.4).
+  netTotal         Float
+  netPerPerson     Float?
+  // Moneda en la que vino la tarifa de OLA. Se pide todo en USD; si llega otra, se avisa (§8).
+  currency         String          @default("USD")
+  // Si el neto fue verificado en el detalle de tarifa de OLA (§5.4, §13)
+  netVerified      Boolean         @default(true)
+  // Fecha y hora de la consulta en OLA (§10, §13)
+  consultedAt      DateTime
+  // Re-verificación antes del resumen final (§11)
+  verifiedAt       DateTime?
+  previousNetTotal Float?
+  available        Boolean         @default(true)
+  // Enlace directo o referencia para encontrarlo en OLA (§4.4, §6)
+  olaUrl           String?
+  olaRef           String?
+  // Detalle completo devuelto por el lector de OLA (tramos, equipaje, régimen, etc.)
+  data             Json
+  // Mensaje del bot que lo presentó y Job que lo encontró
+  messageId        String?
+  message          QuoteMessage?   @relation(fields: [messageId], references: [id], onDelete: SetNull)
+  jobId            String?
+  job              Job?            @relation(fields: [jobId], references: [id], onDelete: SetNull)
+  approvedAt       DateTime?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  @@index([quoteId, type, status])
+}
+
+enum JobType {
+  RESPONDER // procesar el último mensaje de la agente
+  REVERIFICAR // volver a consultar en OLA los servicios aprobados (§11)
+  LOGIN_OLA // iniciar sesión en OLA (puede pedir 2FA)
+}
+
+enum JobStatus {
+  PENDIENTE
+  EN_CURSO
+  REQUIERE_INTERVENCION // esperando a la agente: código 2FA, CAPTCHA, etc. (§15)
+  COMPLETADO
+  FALLIDO
+  CANCELADO
+}
+
+// Cola de trabajo entre la web y el worker (agent/).
+model Job {
+  id                String    @id @default(cuid())
+  // Opcional: el login a OLA no pertenece a una cotización
+  quoteId           String?
+  quote             Quote?    @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  type              JobType
+  status            JobStatus @default(PENDIENTE)
+  input             Json?
+  // Texto de progreso para la UI, ej. "Buscando vuelos 3 de 8 fechas"
+  progress          String    @default("")
+  progressPct       Int?
+  // Qué necesita el worker cuando status = REQUIERE_INTERVENCION, ej. { "kind": "2FA" }
+  intervention      Json?
+  // Respuesta de la agente (ej. el código 2FA). El worker la borra apenas la usa
+  // y nunca la escribe en logs.
+  interventionReply String?
+  error             String?
+  attempts          Int       @default(0)
+  // Qué worker lo tomó y cuándo (para recuperar trabajos colgados)
+  lockedBy          String?
+  lockedAt          DateTime?
+  startedAt         DateTime?
+  finishedAt        DateTime?
+
+  messages QuoteMessage[]
+  items    QuoteItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt])
+  @@index([quoteId])
 }
